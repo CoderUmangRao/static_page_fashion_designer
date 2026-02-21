@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kai Ross</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" sizes="32x32" href="logo/image (22) (1).png">
+<link rel="apple-touch-icon" sizes="180x180" href="logo/image (22) (1).png">
+<meta name="theme-color" content="#000000">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+<!-- 1) AOS CSS -->
+<link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css"/>
+<style>
+  :root{
+    --gold-50:#fff8e1; --gold-300:#ffd166; --gold-500:#f4a261; --gold-700:#c79b2a;
+    --text:#1b1b1b; --container:1200px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Poppins,system-ui,Segoe UI,Roboto,Arial,sans-serif;color:var(--text)}
+
+  .container{max-width:var(--container);margin:0 auto;padding:0 16px}
+
+  /* ===== Announcement Bar ===== */
+  .announcement{
+    background:linear-gradient(90deg,var(--gold-300),var(--gold-500),var(--gold-700));
+    color:#fff;font-size:14px;
+  }
+  .announcement .row{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px;
+  }
+  .announcement a{color:#fff;text-decoration:none}
+  .announcement .right a{margin-left:12px}
+
+  /* ===== Header / Nav ===== */
+  .header{
+    position:sticky;top:0;z-index:1000;background:var(--gold-50);
+    border-bottom:1px solid #f1e6c9;box-shadow:0 6px 16px rgba(0,0,0,.05);
+  }
+  .nav{
+    position:relative;display:flex;align-items:center;justify-content:space-between;min-height:66px;gap:16px;
+  }
+/* Image logo */
+.brand-logo{
+  height: 100px;          /* header height ke hisaab se */
+  width: auto;           /* aspect-ratio preserve */
+  display: block;
+  object-fit: contain;   /* svg/png dono clean fit */
+}
+
+/* chhoti screens par thoda chhota */
+@media (max-width: 360px){
+  .brand-logo{ height: 30px; }
+  .brand-name{ font-size: 18px; }
+}
+
+  /* brand */
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;min-width:0}
+
+  .brand-name{font-family:"Playfair Display",serif;font-weight:700;font-size:24px;white-space:nowrap}
+
+  /* links (desktop default) */
+  .nav-menu{display:flex;align-items:center;gap:28px}
+  .nav-menu a{color:inherit;text-decoration:none;font-weight:600;position:relative;padding:8px 2px}
+  .nav-menu a::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:2px;
+    background:linear-gradient(90deg,var(--gold-700),var(--gold-500));
+    transform:scaleX(0);transform-origin:left;transition:transform .2s;
+  }
+  .nav-menu a:hover::after{transform:scaleX(1)}
+
+  /* hamburger (hidden by default on desktop) */
+  .nav-toggle{display:none}
+
+  /* ===== Mobile/Tablet (<992px) ===== */
+  @media (max-width:991px){
+    .brand-name{font-size:20px}
+    .nav-toggle{
+      display:flex;align-items:center;justify-content:center;
+      width:44px;height:44px;border:0;background:transparent;font-size:22px;cursor:pointer;z-index:1001;
+    }
+    /* collapse links into dropdown panel */
+    .nav-menu{
+      position:absolute;top:100%;left:0;right:0;
+      background:#fffbea;border-bottom:1px solid #f2e9c8;
+      display:grid;grid-template-columns:1fr;gap:0;
+      transform:scaleY(0);transform-origin:top;transition:transform .28s ease;
+    }
+    .nav-menu a{padding:14px 20px;border-top:1px dashed #eddc9a;text-align:center}
+    .nav-menu.open{transform:scaleY(1)}
+  }
+</style>
+</head>
+<body>
+
+<!-- Announcement Bar -->
+<div class="announcement">
+  <div class="container">
+    <div class="row">
+      <div><a href="tel:+916000000000" data-aos="zoom-in"  data-aos-duration="200"  data-aos-delay="0"><i class="fa-solid fa-phone"></i> +91 60000 00000</a></div>
+      <div class="right">
+        <a href="#" aria-label="Instagram" data-aos="zoom-in"  data-aos-duration="600"  data-aos-delay="0"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="Facebook" data-aos="zoom-in"  data-aos-duration="1000"  data-aos-delay="0"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" aria-label="X" data-aos="zoom-in"  data-aos-duration="1400"  data-aos-delay="0"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#" aria-label="YouTube" data-aos="zoom-in"  data-aos-duration="1800"  data-aos-delay="0"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Header / Navbar -->
+<header class="header" data-aos="zoom-in"  data-aos-duration="800"  data-aos-delay="0">
+  <div class="container">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="/">
+  <img class="brand-logo" src="logo/image (22) (1).png" alt="YourBrand logo" width="140" height="100" decoding="async" />
+  <!-- <span class="brand-name">YourBrand</span> -->
+</a>
+      <!-- HAMBURGER: visible only on <992px -->
+      <button class="nav-toggle" aria-label="Toggle menu" aria-controls="navMenu" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <!-- LINKS -->
+      <div class="nav-menu" id="navMenu">
+        <a href="/about.html">About Us</a>
+        <a href="/products.html">Our Products</a>
+        <a href="/contact.html">Contact</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- ////////////////// section 1 //////////// -->
+<!-- ================== HERO SECTION 1 ================== -->
+<section class="hero-section1" aria-label="Hero Slider">
+  <div class="hero-section1-slider" id="heroSection1">
+
+    <!-- Slide 1 -->
+    <div class="hero-section1-slide hero-section1-active">
+      <div class="hero-section1-inner">
+        <div class="hero-section1-content">
+          <div class="hero-section1-eyebrow">ELEVATE YOUR WEAR STYLE!</div>
+          <h1 class="hero-section1-title">Elevate your style!</h1>
+          <p class="hero-section1-desc">Discover handcrafted outfits designed to shine in every season.</p>
+          <div class="hero-section1-cta">
+            <a href="#shop" class="hero-section1-btn hero-section1-btn-primary">SHOP NOW</a>
+            <a href="#look" class="hero-section1-btn hero-section1-btn-ghost">SHOW HOW</a>
+          </div>
+        </div>
+        <div class="hero-section1-figure">
+          <div class="hero-section1-card">
+            <img src="images/f-1.jpg" alt="Model in floral dress">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="hero-section1-slide">
+      <div class="hero-section1-inner">
+        <div class="hero-section1-content">
+          <div class="hero-section1-eyebrow">NEW ARRIVALS</div>
+          <h1 class="hero-section1-title">Timeless. Elegant.</h1>
+          <p class="hero-section1-desc">Premium fabrics and silhouettes to elevate every moment.</p>
+          <div class="hero-section1-cta">
+            <a href="#shop" class="hero-section1-btn hero-section1-btn-primary">EXPLORE</a>
+            <a href="#learn" class="hero-section1-btn hero-section1-btn-ghost">LEARN MORE</a>
+          </div>
+        </div>
+        <div class="hero-section1-figure">
+          <div class="hero-section1-card">
+            <img src="images/f-14.jpg" alt="Elegant outfit">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="hero-section1-slide">
+      <div class="hero-section1-inner">
+        <div class="hero-section1-content">
+          <div class="hero-section1-eyebrow">SPRING EDIT</div>
+          <h1 class="hero-section1-title">Soft pastels, bold you.</h1>
+          <p class="hero-section1-desc">Curated looks for weekdays to weekend soirées.</p>
+          <div class="hero-section1-cta">
+            <a href="#shop" class="hero-section1-btn hero-section1-btn-primary">SHOP COLLECTION</a>
+            <a href="#video" class="hero-section1-btn hero-section1-btn-ghost">WATCH LOOKBOOK</a>
+          </div>
+        </div>
+        <div class="hero-section1-figure">
+          <div class="hero-section1-card">
+            <img src="images/f-15.jpg" alt="Pastel dress">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dots -->
+    <div class="hero-section1-dots" aria-label="Slide dots">
+      <button class="hero-section1-dot hero-section1-active" aria-label="Slide 1"></button>
+      <button class="hero-section1-dot" aria-label="Slide 2"></button>
+      <button class="hero-section1-dot" aria-label="Slide 3"></button>
+    </div>
+  </div>
+</section>
+
+<!-- ///////////////////////// section 2 ////////////////// -->
+<!-- ============ CATEGORY SECTION (Top margin 0) ============ -->
+<section class="category-section1" aria-label="Shop by category">
+  <!-- Tabs / categories bar -->
+  <div class="category-section1-tabs">
+    <div class="category-section1-tabs-row">
+      <button class="category-section1-tab category-section1-active" data-aos="zoom-in"  data-aos-duration="1000"  data-aos-delay="0">CASUAL WEAR</button>
+      <span class="category-section1-divider" ></span>
+      <button class="category-section1-tab" data-aos="zoom-in"  data-aos-duration="1200"  data-aos-delay="0">DRESSES</button>
+      <span class="category-section1-divider"></span>
+      <button class="category-section1-tab" data-aos="zoom-in"  data-aos-duration="1400"  data-aos-delay="0">ACCESSORIES</button>
+      <span class="category-section1-divider"></span>
+      <button class="category-section1-tab" data-aos="zoom-in"  data-aos-duration="1600"  data-aos-delay="0">ACCESORIES</button>
+    </div>
+  </div>
+
+  <!-- Cards grid -->
+  <div class="category-section1-wrap">
+    <div class="category-section1-grid">
+      <!-- Card 1 -->
+      <article class="category-section1-card" data-aos="zoom-out"  data-aos-duration="1200"  data-aos-delay="0">
+        <div class="category-section1-badge" aria-hidden="true">
+          <!-- simple outline icon -->
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        </div>
+        <h3 class="category-section1-title">CASUAL<br/>WEAR</h3>
+        <div class="category-section1-media">
+          <img src="images/f-17.jpg" alt="Casual wear">
+        </div>
+        <p class="category-section1-sub">WOMEN</p>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="category-section1-card" data-aos="zoom-out"  data-aos-duration="1400">
+        <div class="category-section1-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M6 12a6 6 0 1 0 12 0A6 6 0 0 0 6 12z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        </div>
+        <h3 class="category-section1-title">ELEGANT<br/>DRESS</h3>
+        <div class="category-section1-media">
+          <img src="images/f-24.jpg" alt="Elegant dress">
+        </div>
+        <p class="category-section1-sub">DUSKY</p>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="category-section1-card" data-aos="zoom-out"  data-aos-duration="1600">
+        <div class="category-section1-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        </div>
+        <h3 class="category-section1-title">SEASONAL<br/>TRENDS</h3>
+        <div class="category-section1-media">
+          <img src="images/f-25.jpg" alt="Seasonal trends">
+        </div>
+        <p class="category-section1-sub">SPRING</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ///////////////////////////// section 3 ///////////////////// -->
+ <section class="section24">
+  <div class="section24-container">
+    <h2 class="section24-title">Spring collection</h2>
+
+    <!-- TOP ROW: 4 columns; first spans 2 cols -->
+    <div class="section24-top">
+      <!-- big card (spans 2 cols) -->
+      <div class="section24-card" data-aos="zoom-out"  data-aos-duration="1000">
+        <div class="section24-card-media">
+          <img src="images/f-14.jpg" alt="Main"/>
+        </div>
+      </div>
+
+      <div class="section24-card" data-aos="zoom-out"  data-aos-duration="1200">
+        <div class="section24-card-media">
+          <img src="images/f-15.jpg" alt="Look A"/>
+        </div>
+        <p class="section24-caption">Serene Greens</p>
+      </div>
+
+      <div class="section24-card" data-aos="zoom-out"  data-aos-duration="1400">
+        <div class="section24-card-media">
+          <img src="images/f-16.jpg" alt="Look B"/>
+        </div>
+        <p class="section24-caption">Soft Pastels</p>
+      </div>
+    </div>
+
+    <!-- BOTTOM ROW: 4 columns; 1st = text, next 3 = images (shorter height) -->
+    <div class="section24-bottom">
+      <div class="section24-info">
+        <h3>Shop Your Elegant Neutral Vibes</h3>
+        <a href="our-work.html">
+          <button class="section24-btn">Shop Now</button>
+        </a>
+        
+      </div>
+
+      <div class="section24-card" data-aos="zoom-out"  data-aos-duration="1400">
+        <div class="section24-card-media">
+          <img src="images/f-18.jpg" alt="Bottom 1"/>
+        </div>
+        <p class="section24-caption">Modern Red Classic</p>
+      </div>
+
+      <div class="section24-card" data-aos="zoom-out"  data-aos-duration="1600">
+        <div class="section24-card-media">
+          <img src="images/f-19.jpg" alt="Bottom 2"/>
+        </div>
+        <p class="section24-caption">Blazer Elegance</p>
+      </div>
+
+      <div class="section24-card" data-aos="zoom-out"  data-aos-duration="1800">
+        <div class="section24-card-media">
+          <img src="images/f-20.jpg" alt="Bottom 3"/>
+        </div>
+        <p class="section24-caption">Sophisticated Chic</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- /////////////////////////// section 4//////////////////// -->
+<section class="section22" aria-label="Featured categories">
+<div class="section22-container">
+<div class="section22-head">
+<h2 class="section22-title">Popular Collections</h2>
+<div class="section22-arrows">
+<button class="section22-arrow" id="section22-prev" aria-label="Previous">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+<button class="section22-arrow" id="section22-next" aria-label="Next">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+</div>
+</div>
+
+
+<div class="section22-track" id="section22-track">
+<!-- Card 1 -->
+<article class="section22-card" data-aos="zoom-out"  data-aos-duration="1000">
+<img class="section22-media" src="images/f-14.jpg" alt="Casual wear model in mustard dress"/>
+<div class="section22-body">
+<h3 class="section22-name">Casual Wear</h3>
+<p class="section22-desc">Relaxed options for your everyday.</p>
+<div class="section22-underline" aria-hidden="true"></div>
+<a class="section22-btn" href="our-work.html">Explore</a>
+</div>
+</article>
+
+
+<!-- Card 2 -->
+<article class="section22-card" data-aos="zoom-out"  data-aos-duration="1200">
+<img class="section22-media" src="images/f-16.jpg" alt="Elegant red dress"/>
+<div class="section22-body">
+<h3 class="section22-name">Elegant Dress</h3>
+<p class="section22-desc">Silhouettes crafted to flatter.</p>
+<div class="section22-underline" aria-hidden="true"></div>
+<a class="section22-btn" href="our-work.html">Explore</a>
+</div>
+</article>
+
+
+<!-- Card 3 -->
+<article class="section22-card" data-aos="zoom-out"  data-aos-duration="1400">
+<img class="section22-media" src="images/f-17.jpg" alt="Work wear pink dress"/>
+<div class="section22-body">
+<h3 class="section22-name">Work Wear</h3>
+<p class="section22-desc">Office-ready fits with comfort.</p>
+<div class="section22-underline" aria-hidden="true"></div>
+<a class="section22-btn" href="our-work.html">Explore</a>
+</div>
+</article>
+
+
+<!-- Card 4 -->
+<article class="section22-card" data-aos="zoom-out"  data-aos-duration="1600">
+<img class="section22-media" src="images/f-18.jpg" alt="Teal seasonal dress"/>
+<div class="section22-body">
+<h3 class="section22-name">Seasonal Dress</h3>
+<p class="section22-desc">New shades for the season.</p>
+<div class="section22-underline" aria-hidden="true"></div>
+<a class="section22-btn" href="our-work.html">Explore</a>
+</div>
+</article>
+
+
+<!-- Card 5 -->
+<article class="section22-card" data-aos="zoom-out"  data-aos-duration="1800">
+<img class="section22-media" src="images/f-19.jpg" alt="Evening gown"/>
+<div class="section22-body">
+<h3 class="section22-name">Evening Gowns</h3>
+<p class="section22-desc">Statement styles for occasions.</p>
+<div class="section22-underline" aria-hidden="true"></div>
+<a class="section22-btn" href="our-work.html">Explore</a>
+</div>
+</article>
+</div>
+</div>
+</section>
+
+<!-- ///////////////////////// section 5 //////////////////// -->
+<section class="section5">
+  <!-- Top thin ticker (optional – like in your screenshot) -->
+  <div class="section5-ticker" aria-hidden="true">
+    <div class="section5-ticker-track">
+      <span>LOOK BETTER. WEAR COMFORTABLE ACTIVE WEAR.</span>
+      <span>LOOK BETTER. WEAR COMFORTABLE ACTIVE WEAR.</span>
+      <span>LOOK BETTER. WEAR COMFORTABLE ACTIVE WEAR.</span>
+      <span>LOOK BETTER. WEAR COMFORTABLE ACTIVE WEAR.</span>
+    </div>
+  </div>
+
+  <!-- 2 x 2 grid -->
+  <div class="section5-grid">
+    <!-- TL: Flatlay image -->
+    <div class="section5-item section5-flatlay" data-aos="zoom-out"  data-aos-duration="1000">
+      <div class="section5-media">
+        <img src="images/f-27.jpg" alt="Activewear flatlay">
+      </div>
+    </div>
+
+    <!-- TR: Shop the look -->
+    <div class="section5-item section5-shop">
+      <h2 class="section5-h2">Shop The Look.</h2>
+
+      <div class="section5-products">
+        <!-- product 1 -->
+        <article class="section5-product" data-aos="zoom-out"  data-aos-duration="1200">
+          <div class="section5-product-media">
+            <img src="images/f-28.jpg" alt="Scuba Jacket 2.0">
+          </div>
+          <h3 class="section5-product-title">SCUBA JACKET 2.0</h3>
+          <p class="section5-product-price">1999</p>
+          <button class="section5-btn">ADD TO CART</button>
+        </article>
+
+        <!-- product 2 -->
+        <article class="section5-product" data-aos="zoom-out"  data-aos-duration="1400">
+          <div class="section5-product-media">
+            <img src="images/f-29.jpg" alt="Curve Bra">
+          </div>
+          <h3 class="section5-product-title">CURVE </h3>
+          <p class="section5-product-price">2999</p>
+          <button class="section5-btn">ADD TO CART</button>
+        </article>
+
+        <!-- product 3 -->
+        <article class="section5-product" data-aos="zoom-out"  data-aos-duration="1600">
+          <div class="section5-product-media">
+            <img src="images/f-30.jpg" alt="Curve Legging">
+          </div>
+          <h3 class="section5-product-title">CURVE LEGGING</h3>
+          <p class="section5-product-price">4599</p>
+          <button class="section5-btn">ADD TO CART</button>
+        </article>
+      </div>
+    </div>
+
+    <!-- BL: What we stand for -->
+    <div class="section5-item section5-stand">
+      <p class="section5-kicker">WE’RE MORE THAN AN ACTIVEWEAR BRAND</p>
+      <h2 class="section5-h2">What We Stand For.</h2>
+      <p class="section5-text">
+        Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo.
+      </p>
+      <a href="#" class="section5-ghost">READ MORE</a>
+    </div>
+
+    <!-- BR: Models image -->
+    <div class="section5-item section5-models" data-aos="zoom-out"  data-aos-duration="1800">
+      <div class="section5-media">
+        <img src="images/f-31.jpg" alt="Models wearing activewear">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ////////////////////////// section 6 /////////////////////// -->
+ <section class="simple-enquiry" id="enquiry">
+  <div class="simple-enquiry-wrap">
+    <!-- Form -->
+    <form class="simple-card" id="simpleEnquiryForm" novalidate>
+      <h3 class="simple-title" data-aos="zoom-out"  data-aos-duration="200">Enquiry</h3>
+      <p class="simple-note" data-aos="zoom-out"  data-aos-duration="300">Fill the details and we’ll call you back.</p>
+
+      <div data-aos="zoom-out"  data-aos-duration="400">
+        <label for="name" class="simple-label">Name *</label>
+        <input id="name" name="name" class="simple-input" type="text" placeholder="Your name" required />
+      </div>
+
+      <div data-aos="zoom-out"  data-aos-duration="500">
+        <label for="phone" class="simple-label">Phone *</label>
+        <input id="phone" name="phone" class="simple-input" type="tel" placeholder="+91 9XXXXXXXXX" pattern="^[0-9+\-\s()]{8,15}$" required />
+      </div>
+
+      <div data-aos="zoom-out"  data-aos-duration="600">
+        <label for="message" class="simple-label">Message *</label>
+        <textarea id="message" name="message" class="simple-textarea" placeholder="How can we help?" required></textarea>
+      </div>
+
+      <div class="simple-actions" data-aos="zoom-out"  data-aos-duration="700">
+        <button class="simple-btn" type="submit">Send Enquiry</button>
+      </div>
+    </form>
+
+    <!-- Image -->
+    <aside class="simple-image" aria-hidden="true" data-aos="zoom-out"  data-aos-duration="900">
+      <img src="images/f-25.jpg" alt="Enquiry" />
+    </aside>
+  </div>
+</section>
+
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <!-- Brand / About -->
+      <div class="footer-brand">
+        <div class="footer-brand-row">
+          <!-- Logo (use your image) -->
+          <img class="footer-logo" src="logo/image (22) (1).png" alt="YourBrand logo">
+          <div class="footer-name">YourBrand</div>
+        </div>
+        <p class="footer-tag">Premium designs & digital solutions. We build clean, fast and conversion-focused websites.</p>
+        <div class="footer-social" aria-label="social links">
+          <a href="#" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" title="Twitter/X"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h4>Quick Links</h4>
+        <nav class="footer-links" aria-label="Footer Navigation">
+          <a href="/">Home</a>
+          <a href="/about.html">About Us</a>
+          <a href="/products.html">Our Products</a>
+          <a href="/contact.html">Contact</a>
+        </nav>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <h4>Contact</h4>
+        <div class="footer-contact">
+          <div><i class="fa-solid fa-phone"></i> +91 60000 00000</div>
+          <div><i class="fa-solid fa-envelope"></i> info@yourbrand.com</div>
+          <div><i class="fa-solid fa-location-dot"></i> 1201 Liberty Pike, Franklin, TN</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div>© <span id="year"></span> YourBrand. All rights reserved.</div>
+      <div>
+        <a href="#">Privacy Policy</a> • <a href="#">Terms</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+  // toggle only affects mobile/tablet because desktop shows links inline
+  const toggle = document.querySelector('.nav-toggle');
+  const menu = document.querySelector('#navMenu');
+  if (toggle) {
+    toggle.addEventListener('click', () => {
+      menu.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', menu.classList.contains('open'));
+    });
+  }
+</script>
+
+<!-- ///////////// hero section /////// -->
+ <script>
+  // ===== Simple slider (auto 3s) =====
+  (function(){
+    const root = document.getElementById('heroSection1');
+    const slides = root.querySelectorAll('.hero-section1-slide');
+    const dots   = root.querySelectorAll('.hero-section1-dot');
+    let i = 0, timer;
+
+    function show(n){
+      slides[i].classList.remove('hero-section1-active');
+      dots[i].classList.remove('hero-section1-active');
+      i = (n + slides.length) % slides.length;
+      slides[i].classList.add('hero-section1-active');
+      dots[i].classList.add('hero-section1-active');
+    }
+    function next(){ show(i+1); }
+    function play(){ timer = setInterval(next, 3000); }
+    function pause(){ clearInterval(timer); }
+
+    dots.forEach((d, idx)=> d.addEventListener('click',()=>{ pause(); show(idx); play(); }));
+
+    root.addEventListener('mouseenter', pause);
+    root.addEventListener('mouseleave', play);
+
+    play(); // start autoplay
+  })();
+</script>
+
+<!-- ///////////////// section 4 ////////////////////// -->
+ <script>
+(function(){
+const track = document.getElementById('section22-track');
+const prev = document.getElementById('section22-prev');
+const next = document.getElementById('section22-next');
+
+
+const getStep = () => track.clientWidth / 4 + 16; // width of a card + gap
+
+
+prev.addEventListener('click', () => track.scrollBy({left: -getStep(), behavior:'smooth'}));
+next.addEventListener('click', () => track.scrollBy({left: getStep(), behavior:'smooth'}));
+
+
+const updateDisabled = () => {
+const maxScroll = track.scrollWidth - track.clientWidth - 2; // tolerance
+prev.disabled = track.scrollLeft <= 0;
+next.disabled = track.scrollLeft >= maxScroll;
+};
+
+
+track.addEventListener('scroll', updateDisabled, {passive:true});
+window.addEventListener('resize', updateDisabled);
+updateDisabled();
+})();
+</script>
+
+<!-- //////////////// section 6 /////////////// -->
+ <script>
+  // Minimal submit (HTML5 validation). Hook your API/EmailJS here if needed.
+  const f = document.getElementById('simpleEnquiryForm');
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!f.checkValidity()) { f.reportValidity(); return; }
+    alert('Thanks! We will contact you shortly.'); // replace with real submit
+    f.reset();
+  });
+</script>
+
+<!-- 3) AOS JS -->
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init({
+    duration: 800,        // animation speed (ms)
+    easing: 'ease-out',   // easing curve
+    offset: 100,          // trigger point from bottom
+               // animate only once
+  });
+</script>
+
+</body>
+</html>
